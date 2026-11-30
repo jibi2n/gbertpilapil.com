@@ -17,7 +17,7 @@ const { project, minimal = false } = Astro.props;
   {
     project.imageUrl ? (
       <div class="media is-pending">
-        <img src={project.imageUrl} alt="" width="1280" height="800" loading="lazy" decoding="async" />
+        <img src={project.imageUrl} alt={`Screenshot of ${project.title}`} width="1280" height="800" loading="lazy" decoding="async" />
       </div>
     ) : (
       <div class="media cover">

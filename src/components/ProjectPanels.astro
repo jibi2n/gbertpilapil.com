@@ -36,7 +36,7 @@ const { projects } = Astro.props;
         <p class="panel-summary">{project.summary}</p>
 
         {project.imageUrl && (
-          <img class="panel-image" src={project.imageUrl} alt="" width="1280" height="800" loading="lazy" decoding="async" />
+          <img class="panel-image" src={project.imageUrl} alt={`Screenshot of ${project.title}`} width="1280" height="800" loading="lazy" decoding="async" />
         )}
 
         {project.detailParagraphs.length > 0 && (

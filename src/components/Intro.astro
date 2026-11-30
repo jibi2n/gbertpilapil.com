@@ -34,7 +34,7 @@ const linkIcon = (label: string) => label.toLowerCase() as 'linkedin' | 'github'
           ><button type="button" class="name-say" data-say={site.pronunciation.say} aria-describedby="name-say-hint"
             >{firstName}</button
           >{middle.length > 0 && ` ${middle.join(' ')}`}</span
-        >
+        >{' '}
         <span class="fit-line" data-intro-line>{lastName}</span>
       </span>
     </h1>

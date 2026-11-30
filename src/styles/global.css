@@ -2701,17 +2701,25 @@ html.motion .egg {
     padding: 0;
   }
 
-  .js .skill-name {
-    display: none;
-  }
-
-  .js .skill-toggle {
+  .js .skill .subheading {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    width: 100%;
     min-height: 3.25rem;
+  }
+
+  .js .skill-toggle {
+    display: flex;
+    cursor: pointer;
+  }
+
+  /* The whole row is the tap target. */
+  .js .skill-toggle::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
 
   .skill-toggle .icon {
