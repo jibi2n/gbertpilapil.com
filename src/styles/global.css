@@ -1290,10 +1290,21 @@ html.motion .card .card-say.was-said span {
   color: var(--logo);
 }
 
-/* Small cards (phones): the same shape, packed a little tighter. */
+/* Small cards (phones): a portrait card (see the media query below), so the
+   type can stay readable and the links get full-size tap targets. */
 @container card (width < 30rem) {
+  .card-inner {
+    font-size: clamp(14px, 4cqi, 16px);
+  }
+
   .card-face {
-    padding: 1.2em 1.3em;
+    padding: 1.3em 1.3em;
+  }
+
+  .card-label,
+  .card-project-summary,
+  .card .card-say {
+    font-size: 0.85em;
   }
 
   /* No room for both lines up top: what I'm looking for wins. */
@@ -1319,17 +1330,32 @@ html.motion .card .card-say.was-said span {
     margin-top: 0.4em;
   }
 
+  /* Email on one line, the links on the next. */
   .card-contact {
-    padding-top: 0.5em;
+    grid-auto-flow: row;
+    justify-content: start;
+    gap: 0.3em;
+    padding-top: 0.7em;
   }
 
+  .card-copy {
+    min-width: 44px;
+    height: 44px;
+  }
+
+  /* Pulled left so the first icon lines up with the mail icon above it. */
   .card-socials {
-    margin-right: -0.7em;
+    margin: 0 0 0 calc((1.1em - 44px) / 2);
+  }
+
+  .card-socials a {
+    width: 44px;
+    height: 44px;
   }
 
   .card-back {
-    grid-template-columns: 1.5fr 1fr;
-    gap: 1.2em;
+    grid-template-columns: 1fr;
+    gap: 1.1em;
   }
 
   .card-label {
@@ -1341,11 +1367,7 @@ html.motion .card .card-say.was-said span {
   }
 
   .card-project-summary {
-    -webkit-line-clamp: 1;
-  }
-
-  .card-stack {
-    columns: 1;
+    -webkit-line-clamp: 2;
   }
 
   .card-stack li {
@@ -1362,10 +1384,11 @@ html.motion .card .card-say.was-said span {
   }
 }
 
-/* The narrowest phones need a little more height to fit the front. */
-@media (max-width: 359px) {
+/* Phones: portrait. 511px is where the card (viewport minus 1rem gutters)
+   drops under the 30rem container query above. */
+@media (max-width: 511px) {
   .card {
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 3 / 4;
   }
 }
 
@@ -1890,7 +1913,6 @@ html.motion .egg {
   max-width: 62ch;
   margin-top: 0.75rem;
 }
-
 /* Titles that open a panel look like headings, not buttons. */
 .subheading button {
   font: inherit;
